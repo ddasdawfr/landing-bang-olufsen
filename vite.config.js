@@ -3,7 +3,7 @@ import pug from '@vituum/vite-plugin-pug';
 import path from 'path';
 
 export default {
-  base: '/landing-keepsake-vite/',
+  base: '/landing-bang-olufsen/',
   plugins: [
     vituum({
       imports: {

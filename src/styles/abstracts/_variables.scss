@@ -1,21 +1,59 @@
-$colors: (
-  'accent': #f95858,
-  'accent-hover': #e44646,
-  'teal': #2cd5c4,
-  'text-dark': #3a3a3c,
-  'text': #666a6e,
-  'muted': #9aa0a6,
-  'bg-light': #f0f3f4,
-  'border': #e1e5e8,
-  'footer': #2a2a2d,
-  'white': #fff,
-);
-$color-overlay: rgb(30 32 36 / 82%);
-$font-heading: 'Oswald', sans-serif;
-$font-body: 'Open Sans', sans-serif;
-$font-logo: 'Dancing Script', cursive;
-$container-max-width: 1100px;
+// ==========================================================================
+// DESIGN TOKENS — BANG & OLUFSEN (BEM + SMACSS)
+// ==========================================================================
+
+// 1. Colors (з Figma Dev Mode)
+$color-text-primary: #1b2129;
+$color-text-secondary: #7e7e83;
+$color-text-inverse: #ffffff;
+
+$color-bg-primary: #ffffff;
+$color-bg-secondary: #f9f9f9; // фон інпутів та меню-оверлея
+$color-bg-accent: #fcfaef;    // фон секції "Timeless, for 50 years..."
+
+$color-accent: #f98921;       // кнопка Default та рамка Focus
+$color-accent-hover: #1b2129; // кнопка Hover
+$color-accent-pressed: #010810; // кнопка Pressed
+
+$color-border-hover: #d5d7de; // рамка інпуту при Hover
+$color-error: #eb5757;
+
+// 2. Typography
+$font-family-base: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+// 3. Breakpoints (mobile-first, для міксину mq())
 $breakpoints: (
-  'md': 768px,
-  'lg': 1280px,
+  mobile: 320px,
+  tablet: 744px,
+  desktop: 1260px,
 );
+
+// 4. Modular Grid (з фреймів Grid + Info)
+$container-max-width: 1260px;
+
+$grid-columns: (
+  mobile: 2,
+  tablet: 6,
+  desktop: 12,
+);
+
+$grid-gutter: (
+  mobile: 20px,
+  tablet: 24px,
+  desktop: 24px,
+);
+
+$grid-margin: (
+  mobile: 20px,
+  tablet: 72px,
+  desktop: 120px,
+);
+
+// 5. Radii, Sizes & Transitions
+$radius-md: 8px;
+$button-height: 56px;
+$input-height: 48px;
+$transition-base: 0.3s ease;

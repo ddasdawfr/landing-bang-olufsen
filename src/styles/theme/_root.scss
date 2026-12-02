@@ -1,0 +1,17 @@
+@use '../abstracts/variables' as *;
+
+:root {
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-inverse: #{$color-text-inverse};
+  --color-bg-primary: #{$color-bg-primary};
+  --color-bg-secondary: #{$color-bg-secondary};
+  --color-bg-accent: #{$color-bg-accent};
+  --color-accent: #{$color-accent};
+  --color-accent-hover: #{$color-accent-hover};
+  --color-accent-pressed: #{$color-accent-pressed};
+  --color-border-hover: #{$color-border-hover};
+  --color-error: #{$color-error};
+  --font-family-base: #{$font-family-base};
+  --transition-base: #{$transition-base};
+}

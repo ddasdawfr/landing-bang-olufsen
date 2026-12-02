@@ -1,0 +1,33 @@
+@use 'sass:map';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.l-grid {
+  --columns: #{map.get($grid-columns, mobile)};
+  --gutter: #{map.get($grid-gutter, mobile)};
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+
+  @include mq(tablet) {
+    --columns: #{map.get($grid-columns, tablet)};
+    --gutter: #{map.get($grid-gutter, tablet)};
+  }
+
+  @include mq(desktop) {
+    --columns: #{map.get($grid-columns, desktop)};
+    --gutter: #{map.get($grid-gutter, desktop)};
+  }
+
+  // Режим налагодження сітки для звірки з макетом (Завдання 3, п.6)
+  &--debug {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 10%) 0,
+      rgb(255 0 0 / 10%) calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns)),
+      transparent calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns)),
+      transparent calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns) + var(--gutter))
+    );
+  }
+}

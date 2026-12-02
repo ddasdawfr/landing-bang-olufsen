@@ -1,0 +1,11 @@
+@use '../abstracts/mixins' as *;
+
+.is-hidden {
+  @include visually-hidden;
+}
+
+.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
