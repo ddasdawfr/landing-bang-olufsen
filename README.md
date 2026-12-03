@@ -25,7 +25,7 @@
 
 ## Структура проєкту
 
-text
+```text
 landing-bang-olufsen/
 ├── docs/                  # Скріншоти перевірок для звіту
 ├── public/                # Статичні ассети та оптимізовані зображення (.webp)
@@ -44,12 +44,13 @@ landing-bang-olufsen/
 ├── index.html
 ├── package.json
 └── vite.config.js
-
+```
 Верифікація та тестування якості
 1. Відповідність макету (Pixel Perfect)
 Перевірка геометричної точності сітки, відступів та типографіки проведена за допомогою розширення PerfectPixel для мобільного (320px) та десктопного (1260px) брейкпоінтів.
 Мобільна версія (320px)
 Десктопна версія (1260px)
+
 2. Валідація коду (W3C Validators)
 #### W3C Markup Validation Service (HTML5)
 ![W3C Markup Validation Service (HTML5)](./docs/w3c-html.png)
