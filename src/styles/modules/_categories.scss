@@ -1,0 +1,43 @@
+@use '../abstracts/mixins' as *;
+
+.categories {
+  padding-top: 96px;
+
+  @include mq(tablet) {
+    padding-top: 120px;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+
+    @include mq(desktop) {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include mq(tablet) {
+      gap: 56px;
+    }
+  }
+
+  &__action {
+    margin-top: 40px;
+
+    @include mq(tablet) {
+      margin-top: 56px;
+    }
+  }
+
+  &__button {
+    width: 100%;
+
+    @include mq(desktop) {
+      width: 324px;
+    }
+  }
+}

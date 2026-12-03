@@ -1,0 +1,18 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.section-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  color: var(--color-text-primary);
+
+  @include mq(tablet) {
+    font-size: 40px;
+  }
+
+  @include mq(desktop) {
+    font-size: 48px;
+  }
+}

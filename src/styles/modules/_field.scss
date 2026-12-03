@@ -1,0 +1,45 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.field {
+  &__control {
+    width: 100%;
+    height: $input-height;
+    padding-inline: 16px;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-secondary);
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+    transition:
+      border-color var(--transition-base),
+      color var(--transition-base);
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+    }
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    &:not(:placeholder-shown) {
+      border-color: transparent;
+    }
+
+    &:user-invalid {
+      border-color: var(--color-error);
+    }
+
+    &--textarea {
+      height: 148px;
+      padding-block: 14px;
+      resize: vertical;
+    }
+  }
+}

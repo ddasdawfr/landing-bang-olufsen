@@ -1,0 +1,46 @@
+mixin contacts()
+  section#contacts.contacts
+    .l-container
+      h2.section-title.contacts__title Contact us
+      .l-grid.contacts__grid
+        form.form.contacts__form(action='#', method='post')
+          .field.form__field
+            label.is-hidden(for='contact-name') Name
+            input#contact-name.field__control(
+              type='text',
+              name='name',
+              placeholder='Name',
+              autocomplete='name',
+              required
+            )
+          .field.form__field
+            label.is-hidden(for='contact-email') Email
+            input#contact-email.field__control(
+              type='email',
+              name='email',
+              placeholder='Email',
+              autocomplete='email',
+              required
+            )
+          .field.field--textarea.form__field
+            label.is-hidden(for='contact-message') Message
+            textarea#contact-message.field__control.field__control--textarea(
+              name='message',
+              placeholder='Message',
+              rows='5',
+              required
+            )
+          button.button.button--full-width.form__submit(type='submit') Send
+
+        address.contact-info.contacts__info
+          each item in contactDetails
+            .contact-info__group
+              p.contact-info__label= item.label
+              if item.href
+                a.contact-info__value(href=item.href)= item.value
+              else
+                p.contact-info__value
+                  each line, i in item.lines
+                    = line
+                    if i < item.lines.length - 1
+                      br

@@ -6,6 +6,10 @@ export default {
   base: '/landing-bang-olufsen/',
   plugins: [
     vituum({
+      pages: {
+        dir: './src/pages',
+        normalizeBasePath: true,
+      },
       imports: {
         filenamePattern: {
           '+.css': [],

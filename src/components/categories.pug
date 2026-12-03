@@ -1,0 +1,17 @@
+mixin categories-section()
+  section#categories.categories
+    .l-container
+      h2.section-title.categories__title
+        | Sound. Vision.
+        br
+        | It’s your pick.
+      .categories__list
+        each cat in categories
+          article.category-card.categories__item
+            .l-grid.category-card__images
+              each imgName, idx in cat.images
+                .category-card__media
+                  +picture(imgName, `${cat.title} ${idx + 1}`, 498, 324, '(min-width: 1260px) 498px, (min-width: 744px) 288px, 130px')(class='category-card__img')
+            h3.category-card__title= cat.title
+      .categories__action
+        a.button.categories__button(href='#contacts') View all

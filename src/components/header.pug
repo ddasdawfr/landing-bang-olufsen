@@ -1,0 +1,43 @@
+mixin header()
+  header.header.l-header
+    input#menu-toggle.header__checkbox.is-hidden(type='checkbox', aria-hidden='true')
+    .l-container.header__bar
+      a.logo.header__logo(href='#', aria-label='Bang & Olufsen — go to top')
+        +picture('logo', 'Bang & Olufsen', 228, 24, '228px', true)(class='logo__img')
+
+      .header__actions
+        a.icon-link.icon-link--phone(href='tel:+123455555555', aria-label='Call us +1 234 5555-55-55')
+          span.icon-link__tooltip +1 234 5555-55-55
+          +icon('phone', 24, 24)(class='icon-link__icon')
+
+        label.icon-link.icon-link--menu(
+          for='menu-toggle',
+          role='button',
+          tabindex='0',
+          aria-label='Open navigation menu'
+        )
+          +icon('burger', 24, 24)(class='icon-link__icon')
+
+    aside.menu(aria-label='Site navigation')
+      .l-container.menu__inner
+        .menu__top
+          a.logo(href='#', aria-label='Bang & Olufsen — go to top')
+            +picture('logo', 'Bang & Olufsen', 228, 24, '228px')(class='logo__img')
+
+          label.icon-link.icon-link--close(
+            for='menu-toggle',
+            role='button',
+            tabindex='0',
+            aria-label='Close navigation menu'
+          )
+            +icon('close', 24, 24)(class='icon-link__icon')
+
+        nav.nav.menu__nav
+          ul.nav__list
+            each item in navItems
+              li.nav__item
+                a.nav__link(href=item.href)= item.label
+
+        .menu__contacts
+          a.menu__phone(href='tel:+123455555555') +1 234 5555-55-55
+          a.menu__cta(href='tel:+123455555555') CALL TO ORDER

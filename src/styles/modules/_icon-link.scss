@@ -1,0 +1,56 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.icon-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color var(--transition-base);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__tooltip {
+    display: none;
+
+    @include mq(desktop) {
+      position: absolute;
+      right: calc(100% + 12px);
+      display: block;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: $font-weight-bold;
+      letter-spacing: 2px;
+      color: var(--color-text-primary);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(8px);
+      transition:
+        opacity var(--transition-base),
+        transform var(--transition-base),
+        visibility var(--transition-base);
+    }
+  }
+
+  &--phone:hover &__tooltip,
+  &--phone:focus-visible &__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  &--menu:hover .icon-burger__line--top {
+    width: 12px;
+  }
+
+  &--menu:hover .icon-burger__line--middle {
+    width: 15px;
+  }
+}

@@ -1,0 +1,32 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.nav {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__link {
+    display: inline-block;
+    padding-bottom: 4px;
+    font-size: 22px;
+    font-weight: $font-weight-bold;
+    line-height: 1;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition-base);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-text-primary);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

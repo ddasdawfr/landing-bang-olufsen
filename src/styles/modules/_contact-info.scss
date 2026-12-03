@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-style: normal;
+
+  &__label {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    transition: color var(--transition-base);
+
+    &:hover {
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.button {
+  @include flex-center;
+
+  height: $button-height;
+  padding-inline: 48px;
+  font-size: 16px;
+  font-weight: $font-weight-bold;
+  color: var(--color-text-inverse);
+  background-color: var(--color-accent);
+  border: 0;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  &:active {
+    background-color: var(--color-accent-pressed);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+}

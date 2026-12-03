@@ -1,0 +1,20 @@
+@use '../abstracts/mixins' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__img {
+    width: 152px;
+    height: auto;
+
+    @include mq(tablet) {
+      width: 228px;
+    }
+  }
+}
